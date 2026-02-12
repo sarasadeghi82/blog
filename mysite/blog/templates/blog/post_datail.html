@@ -1,0 +1,76 @@
+{% extends "base.html"  %}
+{%  load static %}
+
+{% block title  %}
+  {{ post.slug }}
+{% endblock %}
+
+{% block css_file %}
+<link   rel="stylesheet"  href="{% static 'blog/post_detail.css' %}"/>
+<link   rel="stylesheet"  href="{% static 'blog/comment.css' %}"/>
+<link   rel="stylesheet"  href="{% static 'blog/rcomment.css' %}">
+{% endblock %}
+
+{% block context %}
+<section  id="summary">
+    <h1> {{ post.title_page}} </h1>
+    <div>
+        {% for tag in post_tags %}
+          <span class="tag">{{tag.caption}}</span>
+        {% endfor %}
+
+
+        {% if is_fav %}
+         <p> this is my favorite  </p>
+          <form  action=""  method="post">
+            {% csrf_token %}
+            <input   type="hidden"  name="post_id"  value="{{ post.id }}">
+            <input   type="hidden"  name="user_id"  value="{{ request.user.id }}">
+            <button  name="button"  value="unfavorite"> Remove from Favorites </button>
+          </form>
+
+
+        {% else %}
+        <form  action=""  method="post">
+            {% csrf_token %}
+            <input   type="hidden"  name="post_id"  value="{{ post.id }}">
+            <input   type="hidden"  name="user_id"  value="{{ user.id }}">
+            <button  name="button"  value="favorite"> add to favorite </button>
+        </form>
+        {% endif %}
+
+    </div>
+    <article>
+        <img src="{% static 'blog/images/' %}{{ post.img_name }}" alt="post image">
+        <address> source : {{post.source}} </address>
+        <div>
+            last updated on <time> {{post.date}} </time>
+        </div>
+    </article>
+</section>
+<main>
+    <p>
+        {{ post.context}}
+    </p>
+</main>
+{% endblock %}
+
+{% block comment %}
+ <form   method="post">
+     {% csrf_token %}
+     <div  class="form-control">
+        {{ form }}
+     </div>
+  <button type="submit"  name="button" value="form"> send </button>
+ </form>
+{% endblock %}
+
+{% block all_comment %}
+<h3>Comments:</h3>
+{% for comment in allcomment %}
+  <div  class="comment-container" >
+  {{ comment }}
+  </div>
+ {% endfor %}
+{% endblock %}
+

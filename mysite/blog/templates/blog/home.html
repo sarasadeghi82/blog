@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css_file %}
+    <link   rel="stylesheet"  href="{% static 'blog/home.css' %}"/>
+{% endblock  %}
+
+{% block context %}
+    {{ profile.username}}
+    <form method="post"  action=""  enctype="multipart/form-data">
+        {% csrf_token %}
+        <div>
+            {{form.user.label_tag}}
+            {{form.user}}
+        </div>
+
+        <div>
+            {% if profile.image %}
+                <img src="{{ profile.image.url }}" alt="Profile Image" width="150"><br><br>
+                <label>Upload a new image:</label><br>
+                {{ form.image }}
+
+            {% else %}
+                {{ form.image.label_tag }}
+                {{ form.image }}
+            {% endif %}
+        </div>
+
+         <div>
+            {{form.theme_preference.label}}
+            {{form.theme_preference}}
+        </div>
+
+        <div>
+            <a href="{% url 'favorite' %}"> <button type="button" > favorite posts  </button> </a>
+            <a href=""> <button type="button" > saved posts  </button> </a>
+       </div>
+
+
+
+        <button type="submit">Save</button>
+    </form>
+{% endblock %}
+
+
+
+
+

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+All favorite posts
+{% endblock %}
+
+{% block css_file %}
+<link   rel="stylesheet"  href=""/>
+<link   rel="stylesheet"  href="{% static 'blog/all_post.css' %}"/>
+{% endblock %}
+
+{% block context %}
+
+<section   id="all-posts">
+  <h2>   My favorite post   </h2>
+<ul>
+    {% for fav in all_fav %}
+    {% include "blog/includes/post.html" with post=fav.post %}
+    {% endfor %}
+</ul>
+</section>
+{% endblock %}
+
+
+
+

@@ -1,0 +1,27 @@
+/* comments.css */
+
+.comment-container {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #f9f9f9;
+    box-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+}
+
+.comment-user {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.comment-rating {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.comment-text {
+    font-size: 1em;
+    color: #444;
+}

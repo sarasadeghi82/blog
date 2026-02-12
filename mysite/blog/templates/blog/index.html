@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+my blog
+{% endblock %}
+
+{% block css_file %}
+<link   rel="stylesheet"  href="{% static 'blog/post.css' %}"/>
+<link   rel="stylesheet"  href="{% static 'blog/index.css' %}"/>
+{% endblock %}
+
+{% block context %}
+
+<section    id="welcome">
+  <header>
+     <img src="{% static  'blog/images/img.png' %}"  alt="sara the author of this blog "/>
+      <h2> SARA'S BLOG  </h2>
+  </header>
+    <p> Hi i'm sara i blog about my love hiccup and some fun psychology topic here  </p>
+</section>
+
+<section   id="latest-posts">
+<h2>  my latest post </h2>
+<ul>
+    {% for post in posts %}
+    {% include "blog/includes/post.html" %}
+    {% endfor %}
+</ul>
+</section>
+
+<section   id="about">
+<h2>  what i do    </h2>
+<p>
+    i love programming  , explore new techs
+</p>
+<p>
+my goal is to keep on growing in programming
+</p>
+</section>
+
+
+{% endblock %}
+
+
+
+
+
+
+

@@ -1,0 +1,23 @@
+{% load static %}
+
+<li>
+    <article  class="post">
+     <a   href="{{  post.get_absolute_url }}">
+         <img src="{% static 'blog/images/' %}{{ post.img_name }}" alt="post image">
+         <div   class="post__content">
+             {{ post.title_page }}
+         <p>   </p>
+         </div>
+     </a>
+    </article>
+</li>
+
+
+
+
+
+
+
+
+
+

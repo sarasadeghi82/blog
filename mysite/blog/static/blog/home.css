@@ -1,0 +1,80 @@
+/* --------- GENERAL PAGE LAYOUT --------- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f7f7f7;
+    color: #333;
+}
+
+/* --------- HEADER NAVIGATION --------- */
+#main-navigation {
+    background: #4c4cff;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#main-navigation h1 a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+#main-navigation nav a {
+    color: white;
+    margin-left: 1rem;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+#main-navigation nav a:hover {
+    text-decoration: underline;
+}
+
+/* --------- CONTAINER FOR HOME PAGE --------- */
+form {
+    background: white;
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 25px 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* --------- FORM FIELDS --------- */
+form input,
+form textarea,
+form select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border: 1px solid #CCC;
+    border-radius: 5px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+form textarea {
+    min-height: 120px;
+}
+
+/* --------- BUTTON --------- */
+button[type="submit"] {
+    background: #4c4cff;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    width: 100%;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+button[type="submit"]:hover {
+    background: #3333ff;
+}

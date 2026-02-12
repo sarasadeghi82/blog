@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: 'Open Sans', 'Lato', sans-serif;
+}
+
+body {
+  margin: 0;
+  padding-top: 5rem; /* prevent content hiding behind the navbar */
+  background: #fafafa;
+}
+
+/* -------------------- TYPOGRAPHY -------------------- */
+
+h1,
+h2,
+h3 {
+  font-family: 'Lato', sans-serif;
+  font-weight: bold;
+}
+
+/* -------------------- NAVBAR -------------------- */
+
+#main-navigation {
+  width: 100%;
+  height: 5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10%;
+  position: fixed;        /* Sticky navbar */
+  top: 0;
+  left: 0;
+  background: #5a2a83;        /* Navbar background */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  z-index: 20;
+}
+
+#main-navigation h1 a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+/* -------------------- NAV LINKS -------------------- */
+
+#main-navigation nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;           /* spacing between nav links */
+}
+
+#main-navigation a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+#main-navigation a:hover {
+  color: #cf79f1;
+}
+
+/* -------------------- LOGOUT BUTTON -------------------- */
+
+#main-navigation form {
+  display: inline-block;
+}
+
+#main-navigation button {
+  background: #cf79f1;
+  border: none;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#main-navigation button:hover {
+  background: #b05ad7;
+}
+
+/* -------------------- PAGE SPACING -------------------- */
+
+main, section, div {
+  margin-top: 1rem;
+}
